@@ -5,366 +5,74 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pupusnaga</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Roboto', Arial, sans-serif;
-        }
-        body {
-            max-width: 480px;
-            margin: 0 auto;
-            background-color: #fff;
-            color: #1f1f1f;
-            line-height: 1.6;
-        }
-        .container {
-            padding: 20px;
-        }
-
-        /* === HEADER / APP INFO === */
-        .app-header {
-            display: flex;
-            gap: 16px;
-            margin-bottom: 16px;
-        }
-        .app-icon {
-            width: 72px;
-            height: 72px;
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            border-radius: 16px;
-            flex-shrink: 0;
-        }
-        .app-info h1 {
-            font-size: 22px;
-            font-weight: 600;
-        }
-        .app-info .developer {
-            color: #5f6368;
-            font-size: 14px;
-        }
-        .verified {
-            color: #4285F4;
-            font-size: 14px;
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            margin-top: 4px;
-        }
-        .verified::after {
-            content: "✓";
-            background: #4285F4;
-            color: #fff;
-            font-size: 12px;
-            width: 14px;
-            height: 14px;
-            border-radius: 50%;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .stats-row {
-            display: flex;
-            justify-content: space-around;
-            padding: 12px 0;
-            border-bottom: 1px solid #eee;
-            margin-bottom: 16px;
-        }
-        .stat-item {
-            text-align: center;
-        }
-        .stat-value {
-            font-weight: 600;
-            font-size: 15px;
-        }
-        .stat-label {
-            font-size: 12px;
-            color: #5f6368;
-        }
-        .age-badge {
-            background: #e8f0fe;
-            color: #4285F4;
-            padding: 2px 8px;
-            border-radius: 4px;
-            font-size: 12px;
-            font-weight: 500;
-        }
-
-        .install-btn-row {
-            display: flex;
-            gap: 0;
-            margin-bottom: 20px;
-        }
-        .btn-install {
-            flex: 1;
-            padding: 12px;
-            background-color: #4285F4;
-            color: white;
-            border: none;
-            border-radius: 12px 0 0 12px;
-            font-size: 16px;
-            font-weight: 500;
-            cursor: pointer;
-        }
-        .btn-more {
-            width: 48px;
-            background-color: #4285F4;
-            color: white;
-            border: none;
-            border-radius: 0 12px 12px 0;
-            cursor: pointer;
-            font-size: 18px;
-        }
-        .install-note {
-            text-align: center;
-            font-size: 13px;
-            color: #5f6368;
-            margin-bottom: 20px;
-        }
-
-        .action-links {
-            display: flex;
-            justify-content: space-around;
-            margin-bottom: 24px;
-        }
-        .action-link {
-            text-align: center;
-            color: #4285F4;
-            font-size: 14px;
-            text-decoration: none;
-        }
-        .action-link span {
-            display: block;
-            font-size: 20px;
-            margin-bottom: 4px;
-        }
-
-        /* === SCREENSHOTS === */
-        .screenshots {
-            display: flex;
-            gap: 10px;
-            overflow-x: auto;
-            padding-bottom: 8px;
-            margin-bottom: 28px;
-            scrollbar-width: none;
-        }
-        .screenshots::-webkit-scrollbar {
-            display: none;
-        }
-        .screenshot {
-            width: 110px;
-            height: 190px;
-            background: linear-gradient(180deg, #7b1fa2, #512da8);
-            border-radius: 12px;
-            flex-shrink: 0;
-        }
-
-        /* === SECTION COMMON === */
-        section {
-            margin-bottom: 28px;
-        }
-        .section-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 10px;
-        }
-        h2 {
-            font-size: 18px;
-            font-weight: 600;
-        }
-        .see-all {
-            color: #4285F4;
-            font-size: 14px;
-            text-decoration: none;
-        }
-        p {
-            font-size: 15px;
-            color: #333;
-        }
-        .updated-date {
-            font-size: 14px;
-            color: #5f6368;
-            margin: 4px 0 12px;
-        }
-        .tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 12px;
-        }
-        .tag {
-            background: #f1f3f4;
-            padding: 6px 12px;
-            border-radius: 16px;
-            font-size: 13px;
-            color: #333;
-        }
-
-        /* === DATA PRIVACY === */
-        .data-box {
-            border: 1px solid #e0e0e0;
-            border-radius: 8px;
-            padding: 16px;
-            margin-top: 10px;
-        }
-        .data-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            margin-bottom: 12px;
-            font-size: 14px;
-        }
-        .data-item span:first-child {
-            color: #5f6368;
-            font-size: 16px;
-        }
-        .detail-link {
-            color: #4285F4;
-            font-size: 14px;
-            display: inline-block;
-            margin-top: 8px;
-            text-decoration: none;
-        }
-
-        /* === RATING === */
-        .rating-block {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            margin: 16px 0;
-        }
-        .rating-main {
-            text-align: center;
-        }
-        .rating-num {
-            font-size: 48px;
-            font-weight: 600;
-            line-height: 1;
-        }
-        .rating-stars {
-            color: #fbbc05;
-            font-size: 18px;
-            margin: 6px 0;
-        }
-        .rating-count {
-            font-size: 13px;
-            color: #5f6368;
-        }
-        .rating-bars {
-            flex: 1;
-        }
-        .bar-row {
-            display: flex;
-            align-items: center;
-            font-size: 12px;
-            margin: 4px 0;
-        }
-        .bar-row span {
-            width: 16px;
-            color: #5f6368;
-        }
-        .bar-bg {
-            flex: 1;
-            height: 6px;
-            background: #e0e0e0;
-            border-radius: 3px;
-            margin: 0 8px;
-        }
-        .bar-fill {
-            height: 100%;
-            background: #4285F4;
-            border-radius: 3px;
-        }
-
-        /* === REVIEWS === */
-        .review {
-            margin-top: 20px;
-            padding-bottom: 16px;
-            border-bottom: 1px solid #eee;
-        }
-        .review-header {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 6px;
-        }
-        .review-avatar {
-            width: 32px;
-            height: 32px;
-            background: linear-gradient(135deg, #ddd, #bbb);
-            border-radius: 50%;
-        }
-        .review-author {
-            font-weight: 500;
-            font-size: 14px;
-        }
-        .review-meta {
-            font-size: 12px;
-            color: #5f6368;
-            margin-left: auto;
-        }
-        .review-stars {
-            color: #fbbc05;
-            font-size: 12px;
-            margin: 4px 0;
-        }
-        .review-text {
-            font-size: 14px;
-            color: #444;
-        }
-        .helpful {
-            font-size: 12px;
-            color: #5f6368;
-            margin-top: 8px;
-        }
-        .helpful button {
-            border: 1px solid #ddd;
-            background: #fff;
-            padding: 4px 12px;
-            border-radius: 12px;
-            margin-left: 8px;
-            cursor: pointer;
-            font-size: 12px;
-        }
-
-        /* === FOOTER === */
-        .footer-links {
-            margin-top: 40px;
-            padding-top: 20px;
-            border-top: 1px solid #eee;
-        }
-        .footer-links a {
-            display: block;
-            color: #5f6368;
-            text-decoration: none;
-            font-size: 14px;
-            margin: 6px 0;
-        }
-        .footer-bottom {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-top: 16px;
-            font-size: 12px;
-            color: #5f6368;
-        }
-        .footer-bottom a {
-            color: #5f6368;
-            text-decoration: none;
-        }
-        .id-badge {
-            color: #d93025;
-            font-weight: 500;
-        }
+        *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+        body{max-width:480px;margin:0 auto;background:#fff;color:#1f1f1f;line-height:1.6;}
+        .container{padding:20px;}
+        .app-header{display:flex;gap:16px;margin-bottom:16px;}
+        .app-icon{width:72px;height:72px;border-radius:16px;object-fit:cover;}
+        .app-info h1{font-size:22px;font-weight:600;}
+        .app-info .developer{color:#5f6368;font-size:14px;}
+        .verified{color:#4285F4;font-size:14px;display:flex;align-items:center;gap:4px;margin-top:4px;}
+        .verified::after{content:"✓";background:#4285F4;color:#fff;font-size:12px;width:14px;height:14px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;}
+        .stats-row{display:flex;justify-content:space-around;padding:12px 0;border-bottom:1px solid #eee;margin-bottom:16px;}
+        .stat-item{text-align:center;}
+        .stat-value{font-weight:600;font-size:15px;}
+        .stat-label{font-size:12px;color:#5f6368;}
+        .age-badge{background:#e8f0fe;color:#4285F4;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:500;}
+        .install-btn-row{display:flex;gap:0;margin-bottom:20px;}
+        .btn-install{flex:1;padding:12px;background:#4285F4;color:#fff;border:none;border-radius:12px 0 0 12px;font-size:16px;font-weight:500;cursor:pointer;}
+        .btn-more{width:48px;background:#4285F4;color:#fff;border:none;border-radius:0 12px 12px 0;cursor:pointer;font-size:18px;}
+        .install-note{text-align:center;font-size:13px;color:#5f6368;margin-bottom:20px;}
+        .action-links{display:flex;justify-content:space-around;margin-bottom:24px;}
+        .action-link{text-align:center;color:#4285F4;font-size:14px;text-decoration:none;}
+        .action-link span{display:block;font-size:20px;margin-bottom:4px;}
+        .screenshots{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;margin-bottom:28px;scrollbar-width:none;}
+        .screenshots::-webkit-scrollbar{display:none;}
+        .screenshot{width:110px;height:190px;border-radius:12px;object-fit:cover;flex-shrink:0;}
+        section{margin-bottom:28px;}
+        .section-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+        h2{font-size:18px;font-weight:600;}
+        .see-all{color:#4285F4;font-size:14px;text-decoration:none;}
+        p{font-size:15px;color:#333;}
+        .updated-date{font-size:14px;color:#5f6368;margin:4px 0 12px;}
+        .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+        .tag{background:#f1f3f4;padding:6px 12px;border-radius:16px;font-size:13px;color:#333;}
+        .data-box{border:1px solid #e0e0e0;border-radius:8px;padding:16px;margin-top:10px;}
+        .data-item{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;font-size:14px;}
+        .data-item span:first-child{color:#5f6368;font-size:16px;min-width:24px;}
+        .detail-link{color:#4285F4;font-size:14px;display:inline-block;margin-top:8px;text-decoration:none;}
+        .rating-section-desc{font-size:14px;color:#5f6368;margin-bottom:16px;}
+        .rating-block{display:flex;align-items:center;gap:20px;margin:16px 0;}
+        .rating-main{text-align:center;}
+        .rating-num{font-size:48px;font-weight:600;line-height:1;}
+        .rating-stars{color:#fbbc05;font-size:18px;margin:6px 0;}
+        .rating-count{font-size:13px;color:#5f6368;}
+        .rating-bars{flex:1;}
+        .bar-row{display:flex;align-items:center;font-size:12px;margin:4px 0;}
+        .bar-row span{width:16px;color:#5f6368;}
+        .bar-bg{flex:1;height:6px;background:#e0e0e0;border-radius:3px;margin:0 8px;}
+        .bar-fill{height:100%;background:#4285F4;border-radius:3px;}
+        .review{margin-top:20px;padding-bottom:16px;border-bottom:1px solid #eee;}
+        .review-header{display:flex;align-items:center;gap:10px;margin-bottom:6px;}
+        .review-avatar{width:32px;height:32px;border-radius:50%;object-fit:cover;}
+        .review-author{font-weight:500;font-size:14px;}
+        .review-meta{font-size:12px;color:#5f6368;margin-left:auto;}
+        .review-stars{color:#fbbc05;font-size:12px;margin:4px 0;}
+        .review-text{font-size:14px;color:#444;}
+        .helpful{font-size:12px;color:#5f6368;margin-top:8px;}
+        .helpful button{border:1px solid #ddd;background:#fff;padding:4px 12px;border-radius:12px;margin-left:8px;cursor:pointer;font-size:12px;}
+        .footer-links{margin-top:24px;padding-top:16px;}
+        .footer-links h3{font-size:16px;font-weight:600;margin:24px 0 8px;color:#333;}
+        .footer-links a{display:block;color:#5f6368;text-decoration:none;font-size:14px;margin:4px 0;}
+        .footer-bottom{margin-top:20px;padding-top:16px;border-top:1px solid #eee;font-size:12px;color:#5f6368;}
+        .footer-bottom a{color:#5f6368;text-decoration:none;display:inline-block;margin-right:16px;margin-bottom:8px;}
+        .id-badge{color:#d93025;font-weight:500;margin-top:8px;display:inline-block;}
     </style>
 </head>
 <body>
     <div class="container">
-        <!-- APP HEADER -->
         <div class="app-header">
-            <div class="app-icon"></div>
+            <img src="gambarlogo.png" class="app-icon" alt="Logo">
             <div class="app-info">
                 <h1>Pupusnaga</h1>
                 <div class="developer">Pengembang Resmi</div>
@@ -372,126 +80,119 @@
             </div>
         </div>
 
-        <!-- STATS -->
         <div class="stats-row">
-            <div class="stat-item">
-                <div class="stat-value">4,9★</div>
-                <div class="stat-label">46.000 ulasan</div>
-            </div>
-            <div class="stat-item">
-                <div class="stat-value">50rb+</div>
-                <div class="stat-label">Unduhan</div>
-            </div>
-            <div class="stat-item">
-                <div class="age-badge">18+</div>
-                <div class="stat-label">Untuk usia</div>
-            </div>
+            <div class="stat-item"><div class="stat-value">4,9★</div><div class="stat-label">1.910 ulasan</div></div>
+            <div class="stat-item"><div class="stat-value">50rb+</div><div class="stat-label">Unduhan</div></div>
+            <div class="stat-item"><div class="age-badge">18+</div><div class="stat-label">Untuk usia</div></div>
         </div>
 
-        <!-- INSTALL BUTTON -->
         <div class="install-btn-row">
             <button class="btn-install">Pasang</button>
             <button class="btn-more">⌄</button>
         </div>
         <p class="install-note">Pasang di ponsel. Tersedia di perangkat lain.</p>
 
-        <!-- ACTION LINKS -->
         <div class="action-links">
             <a href="#" class="action-link"><span>↶</span>Bagikan</a>
             <a href="#" class="action-link"><span>♡</span>Simpan</a>
         </div>
 
-        <!-- SCREENSHOTS -->
         <div class="screenshots">
-            <div class="screenshot"></div>
-            <div class="screenshot"></div>
-            <div class="screenshot"></div>
-            <div class="screenshot"></div>
+            <img src="gambarslide1.png" class="screenshot" alt="1">
+            <img src="gambarslide2.png" class="screenshot" alt="2">
+            <img src="gambarslide3.png" class="screenshot" alt="3">
+            <img src="gambarslide4.png" class="screenshot" alt="4">
+            <img src="gambarslide5.png" class="screenshot" alt="5">
+            <img src="gambarslide6.png" class="screenshot" alt="6">
+            <img src="gambarslide7.png" class="screenshot" alt="7">
         </div>
 
-        <!-- ABOUT -->
         <section>
-            <div class="section-header">
-                <h2>Tentang aplikasi ini</h2>
-                <a href="#" class="see-all">→</a>
-            </div>
+            <div class="section-header"><h2>Tentang aplikasi ini</h2><a href="#" class="see-all">→</a></div>
             <p>Selamat datang di Pupusnaga — tempat terbaik untuk hiburan yang seru dan menyenangkan. Nikmati pengalaman yang penuh warna, animasi halus, dan suasana yang selalu menyenangkan setiap saat!</p>
             <p class="updated-date">Diperbarui: 14 Desember 2026</p>
-            <div class="tags">
-                <span class="tag">Hiburan</span>
-                <span class="tag">Seru</span>
-                <span class="tag">Ringan</span>
-                <span class="tag">Gratis</span>
-            </div>
+            <div class="tags"><span class="tag">Hiburan</span><span class="tag">Seru</span><span class="tag">Ringan</span><span class="tag">Gratis</span></div>
         </section>
 
-        <!-- DATA PRIVACY -->
         <section>
-            <div class="section-header">
-                <h2>Keamanan Data</h2>
-                <a href="#" class="see-all">→</a>
-            </div>
-            <p>Privasi dan keamanan data Anda adalah prioritas kami.</p>
+            <div class="section-header"><h2>Keamanan Data</h2><a href="#" class="see-all">→</a></div>
+            <p style="margin-bottom:16px;">Privasi dan keamanan data Anda adalah prioritas kami.</p>
             <div class="data-box">
-                <div class="data-item">
-                    <span>ⓘ</span>
-                    <span>Aplikasi ini mengelola data Anda dengan standar keamanan tinggi</span>
-                </div>
-                <div class="data-item">
-                    <span>🔒</span>
-                    <span>Data dienkripsi saat dikirimkan</span>
-                </div>
-                <div class="data-item">
-                    <span>🗑</span>
-                    <span>Anda dapat meminta penghapusan data kapan saja</span>
-                </div>
+                <div class="data-item"><span>ⓘ</span><span>Aplikasi ini mengelola data Anda dengan standar keamanan tinggi</span></div>
+                <div class="data-item"><span>🔒</span><span>Data dienkripsi saat dikirimkan</span></div>
+                <div class="data-item"><span>🗑</span><span>Anda dapat meminta penghapusan data kapan saja</span></div>
                 <a href="#" class="detail-link">Lihat Kebijakan Privasi →</a>
             </div>
         </section>
 
-        <!-- RATING -->
         <section>
-            <div class="section-header">
-                <h2>Rating dan Ulasan</h2>
-                <a href="#" class="see-all">Lihat semua →</a>
-            </div>
-            <p style="font-size:13px; color:#5f6368;">Ulasan diverifikasi dari pengguna nyata</p>
-            
+            <div class="section-header"><h2>Rating dan Ulasan</h2><a href="#" class="see-all">Lihat semua →</a></div>
+            <p class="rating-section-desc">Ulasan diverifikasi dari pengguna nyata</p>
             <div class="rating-block">
-                <div class="rating-main">
-                    <div class="rating-num">4,9</div>
-                    <div class="rating-stars">★★★★★</div>
-                    <div class="rating-count">1.910 ulasan</div>
-                </div>
+                <div class="rating-main"><div class="rating-num">4,9</div><div class="rating-stars">★★★★★</div><div class="rating-count">1.910 ulasan</div></div>
                 <div class="rating-bars">
                     <div class="bar-row"><span>5</span><div class="bar-bg"><div class="bar-fill" style="width:85%"></div></div></div>
-                    <div class="bar-row"><span>4</span><div class="bar-bg"><div class="bar-fill" style="width:10%"></div></div></div>
-                    <div class="bar-row"><span>3</span><div class="bar-bg"><div class="bar-fill" style="width:3%"></div></div></div>
-                    <div class="bar-row"><span>2</span><div class="bar-bg"><div class="bar-fill" style="width:1%"></div></div></div>
-                    <div class="bar-row"><span>1</span><div class="bar-bg"><div class="bar-fill" style="width:1%"></div></div></div>
+                    <div class="bar-row"><span>4</span><div class="bar-bg"><div class="bar-fill" style="width:15%"></div></div></div>
+                    <div class="bar-row"><span>3</span><div class="bar-bg"><div class="bar-fill" style="width:5%"></div></div></div>
+                    <div class="bar-row"><span>2</span><div class="bar-bg"><div class="bar-fill" style="width:2%"></div></div></div>
+                    <div class="bar-row"><span>1</span><div class="bar-bg"><div class="bar-fill" style="width:2%"></div></div></div>
                 </div>
             </div>
-
-            <!-- REVIEWS -->
             <div class="review">
                 <div class="review-header">
-                    <div class="review-avatar"></div>
+                    <img src="fotoprofilekomentar1.png" class="review-avatar" alt="Foto">
                     <div class="review-author">Lara Liras</div>
                     <div class="review-meta">5 Januari 2026</div>
                 </div>
                 <div class="review-stars">★★★★★</div>
-                <p class="review-text">Pengalaman yang sangat baik, aplikasi ringan dan mudah digunakan. Sangat direkomendasikan!</p>
-                <div class="helpful">84 orang merasa membantu
-                    <button>Ya</button>
-                    <button>Tidak</button>
-                </div>
+                <p class="review-text">Game nya real, permainannya bagus, tidak pernah ada kendala, sangat bagus untuk bermain sama teman dan bersenang-senang</p>
+                <div class="helpful">84 orang merasa membantu<button>Ya</button><button>Tidak</button></div>
             </div>
 
             <div class="review">
                 <div class="review-header">
-                    <div class="review-avatar"></div>
+                    <img src="fotoprofilekomentar2.png" class="review-avatar" alt="Foto">
                     <div class="review-author">Dewi Sandra</div>
                     <div class="review-meta">25 Maret 2026</div>
                 </div>
                 <div class="review-stars">★★★★★</div>
-                <p class="review-text">Desainnya bagus dan sangat memuaskan. Layanan pelanggan juga cepat merespons pert
+                <p class="review-text">Permainan seru dan banyak kemenangan besar. Dan pelayanan sangat baik.</p>
+                <div class="helpful">60 orang merasa membantu<button>Ya</button><button>Tidak</button></div>
+            </div>
+
+            <div class="review">
+                <div class="review-header">
+                    <img src="fotoprofilekomentar3.png" class="review-avatar" alt="Foto">
+                    <div class="review-author">Andika Hengky</div>
+                    <div class="review-meta">30 Mei 2026</div>
+                </div>
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">Game yang pertama kali saya main tanpa iklan, lebih baiknya lagi prosesnya juga sangat cepat</p>
+                <div class="helpful">18 orang merasa membantu<button>Ya</button><button>Tidak</button></div>
+            </div>
+        </section>
+
+        <div class="footer-links">
+            <a href="#">Play Pass</a>
+            <a href="#">Play Points</a>
+            <a href="#">Kartu Hadiah</a>
+            <a href="#">Penyelamatan</a>
+            <a href="#">Kebijakan Pengembalian Dana</a>
+            
+            <h3>Anak-anak dan Keluarga</h3>
+            <a href="#">Panduan Keluarga</a>
+            <a href="#">Berbagi Keluarga</a>
+            
+            <div class="footer-bottom">
+                <a href="#">Ketentuan Layanan</a>
+                <a href="#">Privasi</a>
+                <a href="#">Pengembang</a>
+                <span>Semua harga sudah termasuk pajak</span>
+            </div>
+            <div class="footer-bottom">
+                <span class="id-badge">● Indonesia</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
